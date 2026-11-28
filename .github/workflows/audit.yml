@@ -12,6 +12,12 @@ jobs:
       checks: write
     steps:
       - uses: actions/checkout@v3
+      # Cargo.toml mem-patch `bitcoin` ke direktori sebelah
+      # (`../rust-bitcoin/bitcoin`, fork rust-bitcoin X11) — tanpa ini
+      # `cargo audit` mati di resolusi manifest. Cabang main = yang
+      # dipakai lab (HEAD 8197720).
+      - name: Checkout rust-bitcoin fork (sibling)
+        run: git clone --depth 1 --branch main https://github.com/Nusanian/rust-bitcoin.git ../rust-bitcoin
       - uses: rustsec/audit-check@v1.4.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
